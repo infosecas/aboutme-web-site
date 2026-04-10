@@ -1,13 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Sidebar } from './components/Sidebar';
 import { MainContent } from './components/MainContent';
-import { ContactModal } from './components/ContactModal';   // ← Добавили импорт
+import { ContactModal } from './components/ContactModal';
 import { Mail } from 'lucide-react';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('Resume');
+  const [activeTab, setActiveTab] = useState('About');        // ← Изменил на 'About'
   const [accentColor, setAccentColor] = useState('#f59e0b');
-  const [isContactOpen, setIsContactOpen] = useState(false);   // ← Состояние модалки
+  const [isContactOpen, setIsContactOpen] = useState(false);
+
+  // Принудительно ставим About при первой загрузке
+  useEffect(() => {
+    setActiveTab('About');
+  }, []);
 
   return (
     <div 
@@ -35,7 +40,7 @@ export default function App() {
         accentColor={accentColor}
       />
 
-      {/* Плавающая кнопка письма в правом нижнем углу */}
+      {/* Плавающая кнопка письма */}
       <button
         onClick={() => setIsContactOpen(true)}
         className="fixed bottom-8 right-8 w-14 h-14 rounded-2xl shadow-2xl flex items-center justify-center z-50 hover:scale-110 active:scale-95 transition-all"
@@ -44,7 +49,6 @@ export default function App() {
         <Mail className="w-7 h-7 text-black" />
       </button>
 
-      {/* Модальное окно */}
       <ContactModal 
         isOpen={isContactOpen} 
         onClose={() => setIsContactOpen(false)} 
