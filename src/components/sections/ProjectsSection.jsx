@@ -13,7 +13,7 @@ export const ProjectsSection = ({ accentColor }) => {
       fullImage: true,
       bgColor: "#000000",
       tags: ["WordPress", "PHP", "Elementor PRO","JavaScript","CSS","HTML"],
-      live: "https://kyrylobahlyk.com.de/",
+      live: "https://sloboda.kyrylobahlyk.com.de/",
     },
     {
       id: 2,
